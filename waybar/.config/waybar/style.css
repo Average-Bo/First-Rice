@@ -1,0 +1,98 @@
+/* ~/.config/waybar/style.css */
+
+@define-color highlight rgba(117, 241, 250, 1);
+@define-color dark-9 rgba(24, 24, 27, 1);
+@define-color dark-8 rgba(39, 39, 42, 1);
+@define-color dark-7 rgba(63, 63, 70, 1);
+@define-color dark-6 rgba(82, 82, 91, 1);
+@define-color dark-5 rgba(113, 113, 122, 1);
+
+* {
+    border: none;
+    border-radius: 0;
+    /* Nerd Font before sans-serif so icon glyphs resolve to it */
+    font-family: Roboto, Helvetica, Arial, "JetBrainsMono Nerd Font Propo", sans-serif;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @dark-9;
+    color: white;
+}
+
+/* ---------- left: workspaces + submap ---------- */
+
+#workspaces button {
+    padding: 3px 6px;
+    margin: 7px 0 7px 7px;
+    background: transparent;
+    border-radius: 2px;
+    color: @dark-5;
+}
+
+#workspaces button:hover {
+    background: @dark-7;
+    color: white;
+}
+
+#workspaces button.active {
+    background: @highlight;
+    color: black;
+    font-weight: 700;
+}
+
+#workspaces button.urgent {
+    background: #f7768e;
+    color: black;
+}
+
+#submap {
+    margin: 7px 0 7px 7px;
+    padding: 0 8px;
+    background: @dark-7;
+    color: @highlight;
+    border-radius: 2px;
+    font-weight: 700;
+}
+
+/* ---------- center: window title ---------- */
+
+#window {
+    color: @dark-5;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+}
+
+/* ---------- right: modules ---------- */
+
+#pulseaudio,
+#tray,
+#clock {
+    margin: 7px 0;
+    padding: 0 10px;
+    background: @dark-8;
+    border-radius: 2px;
+}
+
+#pulseaudio:hover {
+    background: @dark-7;
+}
+
+#pulseaudio.muted {
+    color: @dark-5;
+}
+
+#clock {
+    margin-right: 7px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}

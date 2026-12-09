@@ -1,0 +1,6 @@
+bambustudio-bin
+deadlock-modmanager
+lianli-linux
+vesktop
+yay
+yay-debug
