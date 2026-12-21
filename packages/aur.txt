@@ -1,6 +1,9 @@
 bambustudio-bin
 deadlock-modmanager
 lianli-linux
+mpvpaper
+neofetch
+proton-ge-custom-bin
 vesktop
 yay
 yay-debug
