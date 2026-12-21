@@ -6,7 +6,7 @@ local mainMod  = "SUPER"
 local terminal = "ghostty"
 local menu     = "bemenu-run"
 local browser  = "firefox"
-local fileManager = terminal .. "-e lf"
+local fileManager = terminal .. " -e lf"
 
 ---------------------------------------------------------------------------- environment
 hl.env("EDITOR", "nvim")
@@ -30,8 +30,9 @@ hl.monitor({
 	max_luminance 		= 1000,
 	max_avg_luminance 	= 250
 })
--- TODO: add your ASUS on DP-2 (1920x1080@60 at 3440x0). It was not in the hyprland.lua
--- you sent, so copy that block over from your working setup.
+
+hl.monitor({
+	output = "DP-2", mode = "1920x1080@60", position = "3440x0", scale = 1 })
 
 ---------------------------------------------------------------------------- layout
 -- Decoration (gaps, borders, blur, rounding) stays Ricelin's: it recolours borders from

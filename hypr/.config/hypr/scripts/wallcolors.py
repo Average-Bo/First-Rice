@@ -572,6 +572,41 @@ def vibrancy():
         return 0.5
 
 
+def terminal_colors(pill):
+    """Dark terminal theme tinted from the pill, with a contrast floor on every text colour."""
+    _, sc, sh = oklch(rgb(pill["surface"]))
+    _, ac, ah = oklch(rgb(pill["primary"]))
+    tinted = ac > 0.02
+    bg = lch(0.18, min(sc, 0.025), sh)
+
+    def text(L, C, h, ratio=7.0):
+        return _readable(L, C, h, [bg], ratio, 0.01)
+
+    def lean(h):
+        """Pull a hue a little toward the accent, keeping red still red and so on."""
+        if not tinted:
+            return h
+        return (h + clamp((ah - h + 180) % 360 - 180, -15, 15)) % 360
+
+    hues = [25, 145, 90, 255, 325, 200]  # red green yellow blue magenta cyan
+    tint = min(ac, 0.025)
+    colors = [lch(0.32, tint, sh)]
+    colors += [text(0.75, 0.12, lean(h)) for h in hues]
+    colors += [text(0.86, tint, ah), text(0.65, tint, ah, 4.5)]
+    colors += [text(0.84, 0.11, lean(h), 9.0) for h in hues]
+    colors += [text(0.97, 0.008, ah)]
+
+    select = lch(0.36, min(ac, 0.05), ah)
+    lines = [
+        f"background = {bg}",
+        f"foreground = {text(0.92, tint, ah, 10.0)}",
+        f'cursor-color = {pill["primary"]}',
+        f"selection-background = {select}",
+        f"selection-foreground = {colors[15]}",
+    ]
+    return lines + [f"palette = {i}={c}" for i, c in enumerate(colors)]
+
+
 def publish(pill, source_hex):
     """Write the pill set and fan it out to fastfetch, GTK apps, Hyprland borders and ghostty."""
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -596,15 +631,7 @@ def publish(pill, source_hex):
     except OSError:
         pass
 
-    lines = [
-        f'background = {b["base00"]}',
-        f'foreground = {b["base07"]}',
-        f'cursor-color = {pill["primary"]}',
-        f'selection-background = {b["base02"]}',
-        f'selection-foreground = {b["base07"]}',
-    ]
-    for i in range(16):
-        lines.append(f'palette = {i}={b["base%02x" % i]}')
+    lines = terminal_colors(pill)
     (CACHE / "ghostty-colors").write_text("\n".join(lines) + "\n")
     return 0
 
