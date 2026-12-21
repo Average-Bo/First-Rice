@@ -10,8 +10,8 @@ unsetopt PROMPT_SP 2>/dev/null
 
 # Default programs:
 export EDITOR="nvim"
-export TERMINAL="foot"
-export TERMINAL_PROG="foot"
+export TERMINAL="ghostty"
+export TERMINAL_PROG="ghostty"
 export BROWSER="firefox"
 
 # Change the default crypto/weather monitor sites.
